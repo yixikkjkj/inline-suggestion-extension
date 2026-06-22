@@ -1,0 +1,73 @@
+{
+    "name": "inline-suggest-extension",
+    "displayName": "Inline Suggest",
+    "description": "AI-powered inline code completion and Next Edit Suggestions using BYOK models",
+    "version": "0.1.0",
+    "publisher": "inline-suggest",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "inlineSuggest.selectModel",
+                "title": "Inline Suggest: Select Model"
+            },
+            {
+              "command": "inlineSuggest.testCompletion",
+              "title": "Inline Suggest: Test Completion"
+            }
+        ],
+        "configuration": {
+            "title": "Inline Suggest",
+            "properties": {
+                "inlineSuggest.model.vendor": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Preferred model vendor (leave empty to use all available models)"
+                },
+                "inlineSuggest.model.family": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Preferred model family (e.g. gpt-4o, claude-3-5-sonnet, leave empty for any)"
+                },
+                "inlineSuggest.model.id": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Exact model ID (higher priority than vendor/family, leave empty for auto-select)"
+                },
+                "inlineSuggest.nes.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable Next Edit Suggestions"
+                },
+                "inlineSuggest.context.maxLines": {
+                    "type": "number",
+                    "default": 50,
+                    "minimum": 10,
+                    "maximum": 200,
+                    "description": "Maximum context lines (half before cursor, half after)"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "lint": "eslint src --ext ts"
+    },
+    "devDependencies": {
+        "@types/node": "^26.0.0",
+        "@types/vscode": "^1.125.0",
+        "@typescript-eslint/eslint-plugin": "^8.0.0",
+        "@typescript-eslint/parser": "^8.0.0",
+        "eslint": "^9.0.0",
+        "typescript": "^5.9.0"
+    }
+}
